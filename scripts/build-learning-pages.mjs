@@ -329,52 +329,66 @@ const entries = [
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(entry => `  <url><loc>${esc(entry.url)}</loc>${entry.lastmod ? `<lastmod>${esc(entry.lastmod.slice(0, 10))}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 await fs.writeFile(path.join(outputRoot, 'sitemap.xml'), xml);
-const robots = `# Google Search access.
+const robots = `# Cloudflare internal endpoints are not site content and should not be crawled.
+# Google Search access.
 User-agent: Googlebot
 Allow: /
+Disallow: /cdn-cgi/
 
 # Gemini access controls. Google-Extended governs use in Gemini and other
 # Google AI products; Google-GeminiNotebook covers user-submitted sources.
 User-agent: Google-Extended
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Google-GeminiNotebook
 Allow: /
+Disallow: /cdn-cgi/
 
 # OpenAI crawlers. Search visibility, training use, and user-triggered fetches
 # have separate tokens and remain explicitly allowed.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /cdn-cgi/
 
 # Other search and AI crawlers already permitted.
 User-agent: PerplexityBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: bingbot
 Allow: /
+Disallow: /cdn-cgi/
 
 # Explicitly permit user-requested page fetches.
 User-agent: Google-Agent
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /cdn-cgi/
 
 # Allow all other crawlers to discover public pages.
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: ${siteUrl}/sitemap.xml
 # Factual service and source directory: ${siteUrl}/llms.txt
